@@ -16,13 +16,13 @@ MANIFEST_PATH = REPO_DIR / "manifest.json"
 REPO_COMMANDS_DIR = REPO_DIR / "commands"
 REPO_SKILLS_DIR = REPO_DIR / "skills"
 REPO_CONFIG_PATH = REPO_DIR / "config" / "managed.json"
-REPO_TUI_PATH = REPO_DIR / "config" / "managed-tui.json"
+REPO_CLI_PATH = REPO_DIR / "config" / "managed-cli.json"
 
 LIVE_DIR = Path.home() / ".config" / "opencode"
 LIVE_COMMANDS_DIR = LIVE_DIR / "commands"
 LIVE_SKILLS_DIR = LIVE_DIR / "skills"
 LIVE_CONFIG_PATH = LIVE_DIR / "opencode.json"
-LIVE_TUI_PATH = LIVE_DIR / "tui.json"
+LIVE_CLI_PATH = LIVE_DIR / "cli.json"
 
 
 def load_json(path: Path) -> dict[str, Any]:
@@ -55,8 +55,8 @@ def load_manifest() -> tuple[list[str], list[str], list[str], list[str]]:
     commands = load_string_list(manifest, "commands")
     skills = load_string_list(manifest, "skills")
     managed_keys = load_string_list(manifest, "managed_config_keys")
-    managed_tui_keys = load_string_list(manifest, "managed_tui_keys")
-    return commands, skills, managed_keys, managed_tui_keys
+    managed_cli_keys = load_string_list(manifest, "managed_cli_keys")
+    return commands, skills, managed_keys, managed_cli_keys
 
 
 def extract_managed(config: dict[str, Any], managed_keys: list[str]) -> dict[str, Any]:
@@ -83,7 +83,7 @@ def copy_file(src: Path, dst: Path) -> None:
 
 
 def save() -> None:
-    commands, skills, managed_keys, managed_tui_keys = load_manifest()
+    commands, skills, managed_keys, managed_cli_keys = load_manifest()
 
     for skill in skills:
         src = LIVE_SKILLS_DIR / skill
@@ -111,17 +111,17 @@ def save() -> None:
     else:
         print(f"WARN: {LIVE_CONFIG_PATH} not found, skipping", file=sys.stderr)
 
-    if LIVE_TUI_PATH.is_file():
-        live_tui = load_json(LIVE_TUI_PATH)
-        managed_tui = extract_managed(live_tui, managed_tui_keys)
-        write_json(REPO_TUI_PATH, managed_tui)
-        print("saved config/managed-tui.json")
+    if LIVE_CLI_PATH.is_file():
+        live_cli = load_json(LIVE_CLI_PATH)
+        managed_cli = extract_managed(live_cli, managed_cli_keys)
+        write_json(REPO_CLI_PATH, managed_cli)
+        print("saved config/managed-cli.json")
     else:
-        print(f"WARN: {LIVE_TUI_PATH} not found, skipping", file=sys.stderr)
+        print(f"WARN: {LIVE_CLI_PATH} not found, skipping", file=sys.stderr)
 
 
 def install() -> None:
-    commands, skills, managed_keys, managed_tui_keys = load_manifest()
+    commands, skills, managed_keys, managed_cli_keys = load_manifest()
 
     for skill in skills:
         src = REPO_SKILLS_DIR / skill
@@ -163,27 +163,27 @@ def install() -> None:
     else:
         print(f"WARN: {REPO_CONFIG_PATH} not found in repo, skipping", file=sys.stderr)
 
-    if REPO_TUI_PATH.is_file():
-        managed_tui = load_json(REPO_TUI_PATH)
+    if REPO_CLI_PATH.is_file():
+        managed_cli = load_json(REPO_CLI_PATH)
 
-        if LIVE_TUI_PATH.is_file():
-            live_tui = load_json(LIVE_TUI_PATH)
+        if LIVE_CLI_PATH.is_file():
+            live_cli = load_json(LIVE_CLI_PATH)
         else:
-            live_tui = {}
+            live_cli = {}
 
-        for key in managed_tui_keys:
-            if key in managed_tui:
-                live_tui[key] = managed_tui[key]
+        for key in managed_cli_keys:
+            if key in managed_cli:
+                live_cli[key] = managed_cli[key]
             else:
                 print(
-                    f"WARN: managed tui key '{key}' missing, leaving local value unchanged",
+                    f"WARN: managed CLI key '{key}' missing, leaving local value unchanged",
                     file=sys.stderr,
                 )
 
-        write_json(LIVE_TUI_PATH, live_tui)
-        print("installed config/managed-tui.json into ~/.config/opencode/tui.json")
+        write_json(LIVE_CLI_PATH, live_cli)
+        print("installed config/managed-cli.json into ~/.config/opencode/cli.json")
     else:
-        print(f"WARN: {REPO_TUI_PATH} not found in repo, skipping", file=sys.stderr)
+        print(f"WARN: {REPO_CLI_PATH} not found in repo, skipping", file=sys.stderr)
 
 
 def diff_skills(skills: list[str]) -> bool:
@@ -296,13 +296,13 @@ def diff_config(managed_keys: list[str]) -> bool:
     return has_diff
 
 
-def diff_tui_config(managed_tui_keys: list[str]) -> bool:
+def diff_cli_config(managed_cli_keys: list[str]) -> bool:
     has_diff = False
 
-    if REPO_TUI_PATH.is_file() and LIVE_TUI_PATH.is_file():
-        repo_managed = load_json(REPO_TUI_PATH)
-        live_tui = load_json(LIVE_TUI_PATH)
-        live_managed = extract_managed(live_tui, managed_tui_keys)
+    if REPO_CLI_PATH.is_file() and LIVE_CLI_PATH.is_file():
+        repo_managed = load_json(REPO_CLI_PATH)
+        live_cli = load_json(LIVE_CLI_PATH)
+        live_managed = extract_managed(live_cli, managed_cli_keys)
 
         repo_text = json.dumps(repo_managed, indent=2, sort_keys=True) + "\n"
         live_text = json.dumps(live_managed, indent=2, sort_keys=True) + "\n"
@@ -312,22 +312,22 @@ def diff_tui_config(managed_tui_keys: list[str]) -> bool:
             delta = difflib.unified_diff(
                 repo_text.splitlines(keepends=True),
                 live_text.splitlines(keepends=True),
-                fromfile="repo: config/managed-tui.json",
-                tofile="live: managed subset of ~/.config/opencode/tui.json",
+                fromfile="repo: config/managed-cli.json",
+                tofile="live: managed subset of ~/.config/opencode/cli.json",
             )
             for line in delta:
                 sys.stdout.write(line)
-    elif REPO_TUI_PATH.is_file():
+    elif REPO_CLI_PATH.is_file():
         print(
-            "config/managed-tui.json: exists in repo but ~/.config/opencode/tui.json is missing"
+            "config/managed-cli.json: exists in repo but ~/.config/opencode/cli.json is missing"
         )
         has_diff = True
-    elif LIVE_TUI_PATH.is_file():
-        live_tui = load_json(LIVE_TUI_PATH)
-        live_managed = extract_managed(live_tui, managed_tui_keys)
+    elif LIVE_CLI_PATH.is_file():
+        live_cli = load_json(LIVE_CLI_PATH)
+        live_managed = extract_managed(live_cli, managed_cli_keys)
         if live_managed:
             print(
-                "config/managed-tui.json: missing in repo but managed tui keys exist in ~/.config/opencode/tui.json"
+                "config/managed-cli.json: missing in repo but managed CLI keys exist in ~/.config/opencode/cli.json"
             )
             has_diff = True
 
@@ -335,13 +335,13 @@ def diff_tui_config(managed_tui_keys: list[str]) -> bool:
 
 
 def show_diff() -> None:
-    commands, skills, managed_keys, managed_tui_keys = load_manifest()
+    commands, skills, managed_keys, managed_cli_keys = load_manifest()
     has_diff = False
 
     has_diff = diff_skills(skills) or has_diff
     has_diff = diff_commands(commands) or has_diff
     has_diff = diff_config(managed_keys) or has_diff
-    has_diff = diff_tui_config(managed_tui_keys) or has_diff
+    has_diff = diff_cli_config(managed_cli_keys) or has_diff
 
     if not has_diff:
         print("No differences.")

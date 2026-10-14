@@ -24,7 +24,7 @@ Current managed config keys:
 - `default_agent`
 - `plugins`
 
-Current managed TUI keys (in `tui.json`):
+Current managed CLI keys (in `cli.json`):
 
 - `keybinds`
 

@@ -12,7 +12,7 @@
     "default_agent",
     "plugins"
   ],
-  "managed_tui_keys": [
+  "managed_cli_keys": [
     "keybinds"
   ]
 }

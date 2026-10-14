@@ -1,0 +1,10 @@
+{
+  "keybinds": {
+    "input.buffer.end": "end",
+    "input.buffer.home": "home",
+    "input.select.buffer.end": "shift+end",
+    "input.select.buffer.home": "shift+home",
+    "session.first": "ctrl+g",
+    "session.last": "ctrl+alt+g"
+  }
+}
