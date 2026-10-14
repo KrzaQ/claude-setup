@@ -36,5 +36,5 @@ This repo syncs Claude Code and OpenCode assets between machines.
 - `uv` is required for OpenCode sync commands.
 - When adding or removing an OpenCode command, skill, or managed config key, update `opencode/manifest.json` first, then run `cd opencode && make save`.
 - Keep `commands`, `skills`, and `managed_config_keys` in `opencode/manifest.json` alphabetically sorted.
-- Managed OpenCode config keys are currently: `agent`, `default_agent` (in `opencode.json`) and `keybinds` (in `tui.json`).
+- Managed OpenCode config keys are currently: `agent`, `default_agent`, `plugins` (in `opencode.json`) and `keybinds` (in `tui.json`).
 - Do not edit files under `opencode/commands/`, `opencode/skills/`, or `opencode/config/managed.json` by hand; always edit in `~/.config/opencode` and run `cd opencode && make save`.
