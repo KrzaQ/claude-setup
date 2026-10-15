@@ -1,5 +1,5 @@
 #!/bin/bash
-# List all active Claude Code and OpenCode instances with their working directories
+# List all active Claude Code, OpenCode, and Codex instances with their working directories
 
 BOLD='\033[1m'
 DIM='\033[2m'
@@ -37,6 +37,11 @@ print_instances() {
 
 claude_pids=$(pgrep -x claude)
 opencode_pids=$(pgrep -x opencode)
+# The Codex daemon and its helpers also run as `codex`; keep only sessions.
+codex_pids=$(pgrep -x codex | while read -r pid; do
+    tr '\0' ' ' < /proc/"$pid"/cmdline 2>/dev/null | grep -qE '^\S+ (app-server|exec-server) ' || echo "$pid"
+done)
 
 print_instances "Claude" "" "$claude_pids"
 print_instances "OpenCode" "" "$opencode_pids"
+print_instances "Codex" "" "$codex_pids"

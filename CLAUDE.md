@@ -10,7 +10,7 @@ This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 - `scripts/manifest.json` — canonical list of tracked agents, skills, and managed settings keys
 - `scripts/sync.py` — Claude Code save/install/diff logic (Python, run via `uv`)
 - `claude/config/managed-settings.json` — repo-managed subset of Claude Code settings (`settings.json`)
-- `scripts/ai-instances.sh` — list active Claude Code / OpenCode processes (`make lsi`)
+- `scripts/ai-instances.sh` — list active Claude Code / OpenCode / Codex processes (`make lsi`)
 - `opencode/commands/<name>.md` — OpenCode custom command templates
 - `opencode/skills/<name>/...` — OpenCode skill definitions
 - `opencode/config/managed.json` — repo-managed subset of OpenCode config (`opencode.json`)

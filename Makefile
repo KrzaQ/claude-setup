@@ -18,7 +18,7 @@ install: ## Copy tracked Claude assets from the repo into ~/.claude
 diff: ## Show where the repo and ~/.claude disagree
 	@uv run python scripts/sync.py diff
 
-lsi: ## List running Claude Code / OpenCode processes
+lsi: ## List running Claude Code / OpenCode / Codex processes
 	@bash scripts/ai-instances.sh
 
 -include Makefile.local

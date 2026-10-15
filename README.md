@@ -20,7 +20,7 @@ Makefile          — top-level targets
 make save      # copy Claude agents, skills, files, and managed settings from ~/.claude into this repo
 make install   # apply Claude agents, skills, files, and managed settings from this repo into ~/.claude
 make diff      # show differences between repo and ~/.claude
-make lsi       # list active Claude Code and OpenCode instances
+make lsi       # list active Claude Code, OpenCode, and Codex instances
 ```
 
 ## OpenCode sync
