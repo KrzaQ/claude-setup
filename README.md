@@ -38,12 +38,12 @@ make diff      # show differences between repo and ~/.config/opencode
 ## Codex sync
 
 Codex sync is managed separately under `codex/`.
-Managed config scope is `features.daemon_auto_start`, `model`, `model_reasoning_effort` (dotted keys in `config.toml`), plus tracked Codex skills and `AGENTS.md`.
+Managed config scope is `features.daemon_auto_start`, `model`, `model_reasoning_effort` (dotted keys in `config.toml`), plus tracked Codex agents, skills, and `AGENTS.md`.
 
 ```bash
 cd codex
-make save      # copy managed Codex skills/files/config from ~/.codex into repo
-make install   # apply managed Codex skills/files/config into ~/.codex
+make save      # copy managed Codex agents/skills/files/config from ~/.codex into repo
+make install   # apply managed Codex agents/skills/files/config into ~/.codex
 make diff      # show differences between repo and ~/.codex
 ```
 
@@ -59,7 +59,7 @@ make diff      # show differences between repo and ~/.codex
 2. Run `cd opencode && make save` to pull managed assets from `~/.config/opencode`.
 3. Commit.
 
-## Adding a new Codex skill, file, or managed key
+## Adding a new Codex agent, skill, file, or managed key
 
 1. Add the entry to `codex/manifest.json` (keep lists alphabetically sorted).
 2. Run `cd codex && make save` to pull managed assets from `~/.codex`.

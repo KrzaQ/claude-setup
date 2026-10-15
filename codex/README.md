@@ -5,6 +5,7 @@ Sync selected Codex assets between this repo and `~/.codex`. When
 
 ## Scope
 
+- Agent role files listed in `manifest.json`, from `agents/`
 - Skills listed in `manifest.json`
 - Files listed in `manifest.json`, stored verbatim under `files/`
 - Managed config keys listed in `manifest.json`, taken from `config.toml`
@@ -50,8 +51,8 @@ copies. A port changes these things:
 ## Usage
 
 ```bash
-make save      # copy managed skills/files/config from ~/.codex into repo
-make install   # apply managed skills/files/config from repo into ~/.codex
+make save      # copy managed agents/skills/files/config from ~/.codex into repo
+make install   # apply managed agents/skills/files/config from repo into ~/.codex
 make diff      # show differences between repo and ~/.codex
 ```
 

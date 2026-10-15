@@ -21,12 +21,14 @@ from tomlkit.items import Item
 
 REPO_DIR = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = REPO_DIR / "manifest.json"
+REPO_AGENTS_DIR = REPO_DIR / "agents"
 REPO_SKILLS_DIR = REPO_DIR / "skills"
 REPO_FILES_DIR = REPO_DIR / "files"
 REPO_CONFIG_PATH = REPO_DIR / "config" / "managed.toml"
 
 # Codex reads CODEX_HOME when it is set, so the sync follows it too.
 LIVE_DIR = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+LIVE_AGENTS_DIR = LIVE_DIR / "agents"
 LIVE_SKILLS_DIR = LIVE_DIR / "skills"
 LIVE_CONFIG_PATH = LIVE_DIR / "config.toml"
 
@@ -61,12 +63,13 @@ def load_string_list(manifest: dict[str, Any], key: str) -> list[str]:
     return items
 
 
-def load_manifest() -> tuple[list[str], list[str], list[str]]:
+def load_manifest() -> tuple[list[str], list[str], list[str], list[str]]:
     manifest = load_json(MANIFEST_PATH)
+    agents = load_string_list(manifest, "agents")
     skills = load_string_list(manifest, "skills")
     files = load_string_list(manifest, "files")
     managed_keys = load_string_list(manifest, "managed_config_keys")
-    return skills, files, managed_keys
+    return agents, skills, files, managed_keys
 
 
 # Managed keys are dotted paths such as `features.daemon_auto_start`. Codex
@@ -147,7 +150,16 @@ def copy_file(src: Path, dst: Path) -> None:
 
 
 def save() -> None:
-    skills, files, managed_keys = load_manifest()
+    agents, skills, files, managed_keys = load_manifest()
+
+    for agent in agents:
+        src = LIVE_AGENTS_DIR / agent
+        dst = REPO_AGENTS_DIR / agent
+        if src.is_file():
+            copy_file(src, dst)
+            print(f"saved agents/{agent}")
+        else:
+            print(f"WARN: {src} not found, skipping", file=sys.stderr)
 
     for skill in skills:
         src = LIVE_SKILLS_DIR / skill
@@ -176,7 +188,16 @@ def save() -> None:
 
 
 def install() -> None:
-    skills, files, managed_keys = load_manifest()
+    agents, skills, files, managed_keys = load_manifest()
+
+    for agent in agents:
+        src = REPO_AGENTS_DIR / agent
+        dst = LIVE_AGENTS_DIR / agent
+        if src.is_file():
+            copy_file(src, dst)
+            print(f"installed agents/{agent}")
+        else:
+            print(f"WARN: {src} not found in repo, skipping", file=sys.stderr)
 
     for skill in skills:
         src = REPO_SKILLS_DIR / skill
@@ -251,21 +272,21 @@ def diff_skills(skills: list[str]) -> bool:
     return has_diff
 
 
-def diff_files(files: list[str]) -> bool:
+def diff_single_files(names: list[str], kind: str, repo_dir: Path, live_dir: Path) -> bool:
     has_diff = False
 
-    for file in files:
-        repo = REPO_FILES_DIR / file
-        live = LIVE_DIR / file
+    for name in names:
+        repo = repo_dir / name
+        live = live_dir / name
         if repo.is_file() and live.is_file():
             args = ["-u", str(repo), str(live)]
-            args += ["--label", f"repo: files/{file}", "--label", f"live: files/{file}"]
-            has_diff = run_diff(args, f"file {file}") or has_diff
+            args += ["--label", f"repo: {kind}/{name}", "--label", f"live: {kind}/{name}"]
+            has_diff = run_diff(args, f"{kind}/{name}") or has_diff
         elif repo.is_file():
-            print(f"files/{file}: exists in repo but not in {LIVE_DIR}")
+            print(f"{kind}/{name}: exists in repo but not in {LIVE_DIR}")
             has_diff = True
         elif live.is_file():
-            print(f"files/{file}: exists in {LIVE_DIR} but not in repo")
+            print(f"{kind}/{name}: exists in {LIVE_DIR} but not in repo")
             has_diff = True
 
     return has_diff
@@ -305,11 +326,12 @@ def diff_config(managed_keys: list[str]) -> bool:
 
 
 def show_diff() -> None:
-    skills, files, managed_keys = load_manifest()
+    agents, skills, files, managed_keys = load_manifest()
     has_diff = False
 
+    has_diff = diff_single_files(agents, "agents", REPO_AGENTS_DIR, LIVE_AGENTS_DIR) or has_diff
     has_diff = diff_skills(skills) or has_diff
-    has_diff = diff_files(files) or has_diff
+    has_diff = diff_single_files(files, "files", REPO_FILES_DIR, LIVE_DIR) or has_diff
     has_diff = diff_config(managed_keys) or has_diff
 
     if not has_diff:

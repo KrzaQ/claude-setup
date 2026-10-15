@@ -18,10 +18,11 @@ This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 - `opencode/manifest.json` — OpenCode commands, skills, and managed config keys
 - `opencode/scripts/sync.py` — OpenCode save/install/diff logic (Python, run via `uv`)
 - `opencode/Makefile` — OpenCode `save` / `install` / `diff` targets
+- `codex/agents/<name>.toml` — Codex agent definitions (hand ports of Claude agents)
 - `codex/skills/<name>/...` — Codex skill definitions (hand ports of Claude skills)
 - `codex/files/<name>` — verbatim files copied to/from the `~/.codex` root (e.g. `AGENTS.md`)
 - `codex/config/managed.toml` — repo-managed subset of Codex config (`config.toml`)
-- `codex/manifest.json` — Codex skills, files, and managed config keys
+- `codex/manifest.json` — Codex agents, skills, files, and managed config keys
 - `codex/scripts/sync.py` — Codex save/install/diff logic (Python, run via `uv run --script`)
 - `codex/Makefile` — Codex `save` / `install` / `diff` targets
 - `Makefile.local.example` — template for the gitignored `Makefile.local`, which holds machine-specific targets (extra push remotes, deploy hosts)
@@ -48,8 +49,8 @@ This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 ### Codex sync
 
 - `uv` is required for Codex sync commands.
-- When adding or removing a Codex skill, file, or managed config key, update `codex/manifest.json` first, then run `cd codex && make save`.
-- Keep `files`, `managed_config_keys`, and `skills` in `codex/manifest.json` alphabetically sorted.
+- When adding or removing a Codex agent, skill, file, or managed config key, update `codex/manifest.json` first, then run `cd codex && make save`.
+- Keep `agents`, `files`, `managed_config_keys`, and `skills` in `codex/manifest.json` alphabetically sorted.
 - Managed Codex config keys are dotted paths into `config.toml`. They are currently: `features.daemon_auto_start`, `model`, `model_reasoning_effort`.
-- Codex skills are hand ports, not copies of the Claude skills. See `codex/README.md` for what a port changes.
-- Do not edit files under `codex/skills/`, `codex/files/`, or `codex/config/managed.toml` by hand; always edit in `~/.codex` and run `cd codex && make save`.
+- Codex agents and skills are hand ports, not copies of the Claude ones. See `codex/README.md` for what a port changes.
+- Do not edit files under `codex/agents/`, `codex/skills/`, `codex/files/`, or `codex/config/managed.toml` by hand; always edit in `~/.codex` and run `cd codex && make save`.
