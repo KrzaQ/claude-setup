@@ -1,6 +1,6 @@
 # Project conventions
 
-This repo syncs Claude Code and OpenCode assets between machines.
+This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 
 ## Structure
 
@@ -18,6 +18,12 @@ This repo syncs Claude Code and OpenCode assets between machines.
 - `opencode/manifest.json` — OpenCode commands, skills, and managed config keys
 - `opencode/scripts/sync.py` — OpenCode save/install/diff logic (Python, run via `uv`)
 - `opencode/Makefile` — OpenCode `save` / `install` / `diff` targets
+- `codex/skills/<name>/...` — Codex skill definitions (hand ports of Claude skills)
+- `codex/files/<name>` — verbatim files copied to/from the `~/.codex` root (e.g. `AGENTS.md`)
+- `codex/config/managed.toml` — repo-managed subset of Codex config (`config.toml`)
+- `codex/manifest.json` — Codex skills, files, and managed config keys
+- `codex/scripts/sync.py` — Codex save/install/diff logic (Python, run via `uv run --script`)
+- `codex/Makefile` — Codex `save` / `install` / `diff` targets
 - `Makefile.local.example` — template for the gitignored `Makefile.local`, which holds machine-specific targets (extra push remotes, deploy hosts)
 
 ## Rules
@@ -38,3 +44,12 @@ This repo syncs Claude Code and OpenCode assets between machines.
 - Keep `commands`, `skills`, and `managed_config_keys` in `opencode/manifest.json` alphabetically sorted.
 - Managed OpenCode config keys are currently: `agent`, `default_agent`, `plugins` (in `opencode.json`) and `keybinds` (in `cli.json`).
 - Do not edit files under `opencode/commands/`, `opencode/skills/`, or `opencode/config/managed.json` by hand; always edit in `~/.config/opencode` and run `cd opencode && make save`.
+
+### Codex sync
+
+- `uv` is required for Codex sync commands.
+- When adding or removing a Codex skill, file, or managed config key, update `codex/manifest.json` first, then run `cd codex && make save`.
+- Keep `files`, `managed_config_keys`, and `skills` in `codex/manifest.json` alphabetically sorted.
+- Managed Codex config keys are dotted paths into `config.toml`. They are currently: `features.daemon_auto_start`, `model`, `model_reasoning_effort`.
+- Codex skills are hand ports, not copies of the Claude skills. See `codex/README.md` for what a port changes.
+- Do not edit files under `codex/skills/`, `codex/files/`, or `codex/config/managed.toml` by hand; always edit in `~/.codex` and run `cd codex && make save`.

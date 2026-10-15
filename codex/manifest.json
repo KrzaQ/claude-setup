@@ -1,0 +1,15 @@
+{
+  "files": [
+    "AGENTS.md"
+  ],
+  "managed_config_keys": [
+    "features.daemon_auto_start",
+    "model",
+    "model_reasoning_effort"
+  ],
+  "skills": [
+    "arcesse",
+    "commit",
+    "makefile"
+  ]
+}
