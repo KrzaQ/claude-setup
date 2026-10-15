@@ -1,5 +1,7 @@
 {
-  "agents": [],
+  "agents": [
+    "idea-generator.toml"
+  ],
   "files": [
     "AGENTS.md"
   ],
@@ -10,6 +12,7 @@
   ],
   "skills": [
     "arcesse",
+    "brainstorm",
     "commit",
     "makefile"
   ]

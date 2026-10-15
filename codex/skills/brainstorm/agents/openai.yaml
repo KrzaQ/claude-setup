@@ -1,0 +1,7 @@
+interface:
+  display_name: "Brainstorm"
+  short_description: "Brainstorm a topic cooperatively"
+  default_prompt: "Use $brainstorm to explore options for this design."
+
+policy:
+  allow_implicit_invocation: false

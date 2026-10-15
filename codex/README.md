@@ -10,9 +10,14 @@ Sync selected Codex assets between this repo and `~/.codex`. When
 - Files listed in `manifest.json`, stored verbatim under `files/`
 - Managed config keys listed in `manifest.json`, taken from `config.toml`
 
+Current tracked agents:
+
+- `idea-generator.toml`
+
 Current tracked skills:
 
 - `arcesse`
+- `brainstorm`
 - `commit`
 - `makefile`
 
@@ -42,6 +47,18 @@ copies. A port changes these things:
 - It refers to `$name` (the Codex way to call a skill) instead of `/name`.
 - An explicit-only skill (`disable-model-invocation: true` in Claude) needs
   `agents/openai.yaml` with `policy.allow_implicit_invocation: false`.
+
+## Agent ports
+
+An agent is a TOML file in `agents/` with `name`, `description`, and
+`developer_instructions`. It ports a Claude agent from `claude/agents/`.
+Claude's `tools` list has no direct equivalent. A read-only agent sets
+`sandbox_mode = "read-only"` instead.
+
+Codex has built-in `default`, `worker`, and `explorer` agents. A skill that
+sends work to Claude's `codebase-researcher` or `Explore` agent uses `explorer`
+in its port. Codex spawns an agent only when the user or a skill asks for one,
+so a skill that uses agents must name them in its instructions.
 
 ## Requirements
 
