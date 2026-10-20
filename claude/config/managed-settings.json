@@ -1,5 +1,6 @@
 {
   "disableAgentView": true,
+  "idleCompaction": false,
   "permissions": {
     "allow": [
       "Bash(date *)",
