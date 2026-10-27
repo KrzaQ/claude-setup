@@ -18,3 +18,16 @@ descriptions, documentation, code comments, design notes.
 This is the spirit of Simplified Technical English, not the letter. Do
 not try to follow ASD-STE100 literally — its approved-word list is
 aerospace vocabulary and bans much of what this trade needs to say.
+
+# Machine-local rules
+
+Files in `~/.claude/rules/` hold instructions for this machine only: its
+hosts, tools, paths and conventions. `claude-setup` does not sync that
+directory.
+
+- When you learn a fact about this machine that would help later
+  sessions, suggest a rule for it. Say which file it goes in and show the
+  text.
+- Write to `~/.claude/rules/` only after I agree.
+- Put nothing there that applies to every machine. That belongs in this
+  file.
