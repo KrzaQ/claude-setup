@@ -30,7 +30,7 @@
       "Bash(git stash show *)",
       "Bash(git status)",
       "Bash(git tag *)",
-      "Bash(goniec read)",
+      "Bash(goniec read *)",
       "Bash(goniec rooms)",
       "Bash(goniec send *)",
       "Bash(goniec who)",
