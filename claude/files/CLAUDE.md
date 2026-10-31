@@ -19,6 +19,11 @@ This is the spirit of Simplified Technical English, not the letter. Do
 not try to follow ASD-STE100 literally — its approved-word list is
 aerospace vocabulary and bans much of what this trade needs to say.
 
+# Repositories
+
+- Do not commit DESIGN.md, PLAN.md or similar planning notes. Keep them
+  untracked. A committed CLAUDE.md is sometimes fine.
+
 # Machine-local rules
 
 Files in `~/.claude/rules/` hold instructions for this machine only: its
