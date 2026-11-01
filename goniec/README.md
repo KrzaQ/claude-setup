@@ -51,6 +51,16 @@ each one:
   headless sessions it runs.
 - `TimeoutStopSec=960`: a stop waits for running headless turns to finish.
 
+### Node on hosts with nvm only
+
+goniec's pi bots run `pi`, which starts with `#!/usr/bin/env node`. A
+systemd user unit reads no shell startup files, so the unit's environment
+has no Node from nvm. On a host where Node comes only from nvm, such as hr,
+the bots would then fail with `env: 'node': No such file or directory`.
+Before goniec runs pi bots on such a host, give the unit (or goniec's spawn
+of pi) a `PATH` that includes nvm's default Node. kq has Node in
+`/usr/bin`, so it needs nothing.
+
 ## Updates
 
 Update goniec by bumping the `vendor/goniec` submodule. Review each bump
