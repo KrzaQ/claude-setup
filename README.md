@@ -1,6 +1,6 @@
 # claude-setup
 
-Sync custom Claude Code, OpenCode, and Codex assets between machines.
+Sync custom Claude Code, OpenCode, Codex, and pi assets between machines, and install pi.
 
 ## Layout
 
@@ -10,6 +10,7 @@ claude/skills/    — skill directories (each with SKILL.md)
 claude/files/     — verbatim files copied to the ~/.claude root (e.g. statusline-command.sh)
 opencode/         — OpenCode sync module (manifest, scripts, Makefile)
 codex/            — Codex sync module (manifest, scripts, Makefile)
+pi/               — pi install and sync module (vendor, manifest, scripts, Makefile)
 private/          — private companion repo (submodule, opt-in; see below)
 scripts/          — Python sync script, manifest, and utilities
 Makefile          — top-level targets
@@ -59,6 +60,22 @@ cd codex
 make save      # copy managed Codex agents/skills/files/config from ~/.codex into repo
 make install   # apply managed Codex agents/skills/files/config into ~/.codex
 make diff      # show differences between repo and ~/.codex
+```
+
+## pi
+
+pi is installed and synced under `pi/`. `make bootstrap` installs pi from a
+pinned lockfile, after it deploys the pi-censor extension. Managed config
+scope is `defaultProjectTrust`, `enableInstallTelemetry`, `extensions` (in
+`settings.json`), plus `AGENTS.md`. The model config is private and lives
+in the companion repo. See `pi/README.md`.
+
+```bash
+cd pi
+make bootstrap # install or upgrade pi, after deploying pi-censor
+make save      # copy managed pi files/settings from ~/.pi/agent into repo
+make install   # apply managed pi files/settings into ~/.pi/agent
+make diff      # show differences between repo and ~/.pi/agent
 ```
 
 ## Adding a new Claude agent, skill, file, or managed settings key

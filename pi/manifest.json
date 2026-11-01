@@ -1,0 +1,10 @@
+{
+  "files": [
+    "AGENTS.md"
+  ],
+  "managed_settings_keys": [
+    "defaultProjectTrust",
+    "enableInstallTelemetry",
+    "extensions"
+  ]
+}

@@ -1,6 +1,6 @@
 # Project conventions
 
-This repo syncs Claude Code, OpenCode, and Codex assets between machines.
+This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and installs pi.
 
 ## Structure
 
@@ -25,6 +25,12 @@ This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 - `codex/manifest.json` — Codex agents, skills, files, and managed config keys
 - `codex/scripts/sync.py` — Codex save/install/diff logic (Python, run via `uv run --script`)
 - `codex/Makefile` — Codex `save` / `install` / `diff` targets
+- `pi/files/<name>` — verbatim files copied to/from the `~/.pi/agent` root (e.g. `AGENTS.md`)
+- `pi/config/managed-settings.json` — repo-managed subset of pi settings (`settings.json`)
+- `pi/manifest.json` — pi files and managed settings keys
+- `pi/scripts/sync.py` — pi save/install/diff logic (Python, run via `uv run --script`)
+- `pi/scripts/bootstrap.sh` — installs pi from `pi/vendor/pi` (lockfile) after deploying pi-censor from the `pi/vendor/pi-censor` submodule
+- `pi/Makefile` — pi `bootstrap` / `save` / `install` / `diff` targets
 - `private/` — the private companion repo `claude-setup-private` (submodule, `update = none`, fetched with `make get-private`)
 - `private/mcp/` — sync for Claude Code's user-scope MCP servers (`servers.json`, `sync-mcp.py`)
 - `Makefile.local.example` — template for the gitignored `Makefile.local`, which holds machine-specific targets (extra push remotes, deploy hosts)
@@ -62,3 +68,13 @@ This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 - Managed Codex config keys are dotted paths into `config.toml`. They are currently: `features.daemon_auto_start`, `model`, `model_reasoning_effort`.
 - Codex agents and skills are hand ports, not copies of the Claude ones. See `codex/README.md` for what a port changes.
 - Do not edit files under `codex/agents/`, `codex/skills/`, `codex/files/`, or `codex/config/managed.toml` by hand; always edit in `~/.codex` and run `cd codex && make save`.
+
+### pi
+
+- `uv` is required for pi sync commands.
+- When adding or removing a pi file or managed settings key, update `pi/manifest.json` first, then run `cd pi && make save`.
+- Keep `files` and `managed_settings_keys` in `pi/manifest.json` alphabetically sorted.
+- Managed pi settings keys are top-level keys of `settings.json`. They are currently: `defaultProjectTrust`, `enableInstallTelemetry`, `extensions`.
+- The model keys of `settings.json` (`defaultProvider`, `defaultModel`, `enabledModels`, `compaction.modelOverrides`) and `models.json` belong to the private companion. Never add them here.
+- Do not edit files under `pi/files/` or `pi/config/` by hand; always edit in `~/.pi/agent` and run `cd pi && make save`.
+- pi is installed only by `cd pi && make bootstrap`, which deploys pi-censor first. Update pi by bumping `pi/vendor/pi/package-lock.json`, and pi-censor by bumping the `pi/vendor/pi-censor` submodule. Never run `pi update` or `npm i -g`.

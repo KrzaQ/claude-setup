@@ -1,0 +1,64 @@
+# pi
+
+Install pi (the pi coding agent) and sync selected pi assets between this
+repo and `~/.pi/agent`. When `PI_CODING_AGENT_DIR` is set, the sync uses
+that directory instead, as pi does.
+
+## Install
+
+`make bootstrap` installs pi and its pi-censor extension:
+
+1. It checks for Node.js 22.19 or newer, `fd` and `rg`. When `fd` or `rg`
+   is missing, pi downloads the tool's latest GitHub release, with no
+   pinned version and no checksum, into `~/.pi/agent/bin`. So the bootstrap
+   stops and asks you to install them from the system's package manager.
+2. It deploys pi-censor from the `vendor/pi-censor` submodule with
+   pi-censor's `make deploy`. pi has no permission prompts of its own, and
+   pi-censor adds them. A failure here stops before pi is installed.
+   `PI_CENSOR_REPO=/path/to/pi-censor` deploys a working tree instead.
+3. It installs the dependency tree that `vendor/pi/package-lock.json` pins,
+   with `npm ci --ignore-scripts`, into `~/.local/share/pi-coding-agent`.
+   It links `~/.local/bin/pi` and never replaces a `pi` that is not its own.
+
+Update pi by bumping the lockfile, and pi-censor by bumping the submodule.
+Never use `pi update` or `npm i -g`: they let the transitive packages float.
+
+## Sync scope
+
+- Files listed in `manifest.json`, stored verbatim under `files/`
+- Managed settings keys listed in `manifest.json`, taken from `settings.json`
+
+Current tracked files:
+
+- `AGENTS.md`
+
+Current managed settings keys:
+
+- `defaultProjectTrust`
+- `enableInstallTelemetry`
+- `extensions`
+
+Managed keys are top-level keys, and install replaces their whole value.
+Other keys in `settings.json` belong to someone else: pi writes some itself,
+and the private companion's model sync owns `defaultProvider`,
+`defaultModel`, `enabledModels` and `compaction.modelOverrides`. Install
+keeps them, and writes the file in one step, because pi may write it too.
+
+Machine state is never synced: `auth.json`, `mcp-auth.json`, `trust.json`,
+`sessions/`, `models-store.json` and `bin/`.
+
+## Requirements
+
+- `uv`, for the sync script.
+- Node.js 22.19 or newer, `fd` and `rg`, for the bootstrap.
+
+## Usage
+
+```bash
+make bootstrap # install or upgrade pi, after deploying pi-censor
+make save      # copy managed files/settings from ~/.pi/agent into repo
+make install   # apply managed files/settings from repo into ~/.pi/agent
+make diff      # show differences between repo and ~/.pi/agent
+```
+
+Run commands from the `pi/` directory.
