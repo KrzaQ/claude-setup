@@ -2,10 +2,11 @@
  * pi status line, in the layout of the Claude Code one (claude-setup's
  * claude/files/statusline-command.sh).
  *   LEFT : badges  cwd  +added -removed   (git working-tree change vs HEAD)
- *   RIGHT: model  thinking  (Nk)
- * The kilotoken count turns red once context usage passes 90%. Local models
- * have no rate limits, so the Claude line's 5h and 7d parts have no
- * counterpart here.
+ *   RIGHT: model  thinking  (used/usable  P%)
+ * "usable" is where auto-compaction starts, not the model's whole window: the
+ * window minus pi's reserveTokens for the model. The count turns red once the
+ * percentage passes 90%. Local models have no rate limits, so the Claude
+ * line's 5h and 7d parts have no counterpart here.
  *
  * Above the line, a full-width warning shows while pi-censor is not loaded.
  * pi has no permission prompts of its own, and pi starts without a word when
@@ -33,6 +34,9 @@ const RED = "\x1b[31m";
 // means it did not load, and every tool call runs unchecked.
 const CENSOR_KEY = "pi-censor";
 const CENSOR_WARNING = "⚠  NO CENSOR: pi-censor is not loaded, so every tool call runs without a check.  ⚠";
+
+// pi's built-in compaction reserve, when no setting names one.
+const DEFAULT_RESERVE_TOKENS = 16384;
 
 // Ramps green to red with the thinking level, like the effort level on the
 // Claude line.
@@ -86,6 +90,21 @@ export default function (pi: ExtensionAPI) {
 		requestRender?.();
 	}
 
+	/**
+	 * The context size at which pi starts auto-compaction:
+	 * contextWindow - reserveTokens (docs/compaction.md). reserveTokens falls
+	 * back from the model's override to the ordinary setting to pi's default.
+	 * pi.getSettings() is the effective settings, with trusted project
+	 * settings merged in.
+	 */
+	function usableTokens(modelKey: string, contextWindow: number): number {
+		const compaction = pi.getSettings().compaction;
+		if (compaction?.enabled === false) return contextWindow;
+		const reserve =
+			compaction?.modelOverrides?.[modelKey]?.reserveTokens ?? compaction?.reserveTokens ?? DEFAULT_RESERVE_TOKENS;
+		return Math.max(1, contextWindow - reserve);
+	}
+
 	function warningLine(width: number): string {
 		const text = truncateToWidth(` ${CENSOR_WARNING} `, width);
 		const pad = " ".repeat(Math.max(0, width - visibleWidth(text)));
@@ -121,9 +140,17 @@ export default function (pi: ExtensionAPI) {
 			right += ` ${THINKING_COLOR[level] ?? CYAN}${level}${RESET}`;
 		}
 		const usage = ctx.getContextUsage();
-		if (usage?.tokens != null) {
-			const color = usage.percent != null && usage.percent >= 90 ? RED : ORANGE;
-			right += ` (${color}${Math.floor(usage.tokens / 1000)}k${RESET})`;
+		if (usage && model) {
+			const usable = usableTokens(`${model.provider}/${model.id}`, usage.contextWindow);
+			const total = `${Math.floor(usable / 1000)}k`;
+			if (usage.tokens == null) {
+				// Unknown right after a compaction, until the next response.
+				right += ` (${ORANGE}?/${total}${RESET})`;
+			} else {
+				const percent = Math.round((usage.tokens / usable) * 100);
+				const color = percent >= 90 ? RED : ORANGE;
+				right += ` (${color}${Math.floor(usage.tokens / 1000)}k/${total} ${percent}%${RESET})`;
+			}
 		}
 
 		const pad = " ".repeat(Math.max(1, width - visibleWidth(left) - visibleWidth(right)));
