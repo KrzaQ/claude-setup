@@ -25,9 +25,17 @@ This repo syncs Claude Code, OpenCode, and Codex assets between machines.
 - `codex/manifest.json` — Codex agents, skills, files, and managed config keys
 - `codex/scripts/sync.py` — Codex save/install/diff logic (Python, run via `uv run --script`)
 - `codex/Makefile` — Codex `save` / `install` / `diff` targets
+- `private/` — the private companion repo `claude-setup-private` (submodule, `update = none`, fetched with `make get-private`)
+- `private/mcp/` — sync for Claude Code's user-scope MCP servers (`servers.json`, `sync-mcp.py`)
 - `Makefile.local.example` — template for the gitignored `Makefile.local`, which holds machine-specific targets (extra push remotes, deploy hosts)
 
 ## Rules
+
+### Public and private
+
+- This repo is public. Nothing that names internal hosts, addresses, private services or secrets may be committed here. It goes in `private/` instead.
+- No secret values go in either repo. Configs name secrets for `rosa` (for example `rosa header NAME`), which supplies them at run time.
+- Commit in `private/` directly. Its pinned SHA in this repo is deliberately not maintained (`ignore = all`), so there is no gitlink bump to make.
 
 ### Claude sync
 

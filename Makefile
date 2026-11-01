@@ -1,4 +1,4 @@
-.PHONY: help save install diff lsi
+.PHONY: help save install diff lsi get-private
 .DEFAULT_GOAL := help
 
 # Machine-specific targets (extra push remotes, deploy hosts) belong in
@@ -20,5 +20,11 @@ diff: ## Show where the repo and ~/.claude disagree
 
 lsi: ## List running Claude Code / OpenCode / Codex processes
 	@bash scripts/ai-instances.sh
+
+get-private: ## Fetch the private companion repo into private/ (needs forgejo access)
+	git submodule update --init --checkout -- private
+# `submodule update` checks out the pinned SHA as a detached HEAD. The companion
+# tracks its branch and is committed to directly, so land on master.
+	cd private && git checkout --quiet master && git pull --ff-only
 
 -include Makefile.local

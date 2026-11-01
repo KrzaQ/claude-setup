@@ -10,6 +10,7 @@ claude/skills/    — skill directories (each with SKILL.md)
 claude/files/     — verbatim files copied to the ~/.claude root (e.g. statusline-command.sh)
 opencode/         — OpenCode sync module (manifest, scripts, Makefile)
 codex/            — Codex sync module (manifest, scripts, Makefile)
+private/          — private companion repo (submodule, opt-in; see below)
 scripts/          — Python sync script, manifest, and utilities
 Makefile          — top-level targets
 ```
@@ -21,7 +22,20 @@ make save      # copy Claude agents, skills, files, and managed settings from ~/
 make install   # apply Claude agents, skills, files, and managed settings from this repo into ~/.claude
 make diff      # show differences between repo and ~/.claude
 make lsi       # list active Claude Code, OpenCode, and Codex instances
+make get-private  # fetch the private companion repo into private/
 ```
+
+## Private companion
+
+This repo is public. Config that names internal hosts or private services
+lives in `claude-setup-private`, a private repo on forgejo. It is a
+submodule at `private/` with `update = none`, so a public clone works
+without it. `make get-private` fetches it and checks out its `master`
+branch. The pinned SHA is not maintained: commit in `private/` directly,
+and do not bump the gitlink here.
+
+`private/mcp/` syncs Claude Code's user-scope MCP servers. Run its
+`make diff`, `make install` and `make save` from that directory.
 
 ## OpenCode sync
 
