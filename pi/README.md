@@ -31,6 +31,10 @@ Never use `pi update` or `npm i -g`: they let the transitive packages float.
 Current tracked files:
 
 - `AGENTS.md`
+- `extensions/statusline.ts`: a footer in the layout of the Claude Code
+  status line (`claude/files/statusline-command.sh`). Above it, a
+  full-width warning shows while pi-censor is not loaded. The warning
+  depends on pi-censor's `setStatus` key, `pi-censor`.
 
 Current managed settings keys:
 

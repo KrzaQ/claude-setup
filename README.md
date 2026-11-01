@@ -68,7 +68,8 @@ make diff      # show differences between repo and ~/.codex
 pi is installed and synced under `pi/`. `make bootstrap` installs pi from a
 pinned lockfile, after it deploys the pi-censor extension. Managed config
 scope is `defaultProjectTrust`, `enableInstallTelemetry`, `extensions` (in
-`settings.json`), plus `AGENTS.md`. The model config is private and lives
+`settings.json`), plus `AGENTS.md` and a status line extension that warns
+when pi-censor is not loaded. The model config is private and lives
 in the companion repo. See `pi/README.md`.
 
 ```bash

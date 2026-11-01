@@ -1,6 +1,7 @@
 {
   "files": [
-    "AGENTS.md"
+    "AGENTS.md",
+    "extensions/statusline.ts"
   ],
   "managed_settings_keys": [
     "defaultProjectTrust",
