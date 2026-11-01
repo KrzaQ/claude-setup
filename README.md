@@ -1,6 +1,6 @@
 # claude-setup
 
-Sync custom Claude Code, OpenCode, Codex, and pi assets between machines, and install pi.
+Sync custom Claude Code, OpenCode, Codex, and pi assets between machines, and install pi and goniec.
 
 ## Layout
 
@@ -11,6 +11,7 @@ claude/files/     — verbatim files copied to the ~/.claude root (e.g. statusli
 opencode/         — OpenCode sync module (manifest, scripts, Makefile)
 codex/            — Codex sync module (manifest, scripts, Makefile)
 pi/               — pi install and sync module (vendor, manifest, scripts, Makefile)
+goniec/           — goniec install and daemon module (vendor, unit file, scripts, Makefile)
 private/          — private companion repo (submodule, opt-in; see below)
 scripts/          — Python sync script, manifest, and utilities
 Makefile          — top-level targets
@@ -76,6 +77,19 @@ make bootstrap # install or upgrade pi, after deploying pi-censor
 make save      # copy managed pi files/settings from ~/.pi/agent into repo
 make install   # apply managed pi files/settings into ~/.pi/agent
 make diff      # show differences between repo and ~/.pi/agent
+```
+
+## goniec
+
+goniec carries Zulip chat messages to the agent sessions on a host.
+`goniec/` builds it from a pinned submodule and installs its daemon as a
+systemd user service. See `goniec/README.md`.
+
+```bash
+cd goniec
+make bootstrap       # install or upgrade goniec (needs cargo)
+make install-daemon  # install the daemon's user service and goniec's Claude Code hooks
+make diff            # compare the repo's unit file with the installed one
 ```
 
 ## Adding a new Claude agent, skill, file, or managed settings key

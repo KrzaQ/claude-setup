@@ -1,6 +1,6 @@
 # Project conventions
 
-This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and installs pi.
+This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and installs pi and goniec.
 
 ## Structure
 
@@ -31,6 +31,9 @@ This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and
 - `pi/scripts/sync.py` — pi save/install/diff logic (Python, run via `uv run --script`)
 - `pi/scripts/bootstrap.sh` — installs pi from `pi/vendor/pi` (lockfile) after deploying pi-censor from the `pi/vendor/pi-censor` submodule
 - `pi/Makefile` — pi `bootstrap` / `save` / `install` / `diff` targets
+- `goniec/scripts/bootstrap.sh` — builds goniec from the `goniec/vendor/goniec` submodule with `cargo install --locked`
+- `goniec/scripts/install-daemon.sh` — installs the daemon's systemd user unit (`goniec/files/goniec.service`, copied) and runs `goniec install-hooks`
+- `goniec/Makefile` — goniec `bootstrap` / `install-daemon` / `diff` targets
 - `private/` — the private companion repo `claude-setup-private` (submodule, `update = none`, fetched with `make get-private`)
 - `private/mcp/` — sync for Claude Code's user-scope MCP servers (`servers.json`, `sync-mcp.py`)
 - `Makefile.local.example` — template for the gitignored `Makefile.local`, which holds machine-specific targets (extra push remotes, deploy hosts)
@@ -78,3 +81,14 @@ This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and
 - The model keys of `settings.json` (`defaultProvider`, `defaultModel`, `enabledModels`, `compaction.modelOverrides`) and `models.json` belong to the private companion. Never add them here.
 - Do not edit files under `pi/files/` or `pi/config/` by hand; always edit in `~/.pi/agent` and run `cd pi && make save`.
 - pi is installed only by `cd pi && make bootstrap`, which deploys pi-censor first. Update pi by bumping `pi/vendor/pi/package-lock.json`, and pi-censor by bumping the `pi/vendor/pi-censor` submodule. Never run `pi update` or `npm i -g`.
+
+### goniec
+
+- goniec is installed by `cd goniec && make bootstrap`, and its daemon by `make install-daemon`.
+- `goniec install-hooks` owns goniec's hook entries in `~/.claude/settings.json`. Never add `hooks` to the Claude managed settings keys.
+- Do not edit `goniec/files/goniec.service` without reading why each setting is there (see `goniec/README.md`).
+
+### Submodule bumps
+
+- goniec (`goniec/vendor/goniec`) and pi-censor (`pi/vendor/pi-censor`) are updated by bumping their submodule. Their sessions send bump requests to the claude-setup session.
+- Review every bump before it lands: read the new commits, with attention to the permission gate, the approval flow and pi's gate. Commit the bump only after the user agrees.
