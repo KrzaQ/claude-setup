@@ -20,6 +20,18 @@ that directory instead, as pi does.
    with `npm ci --ignore-scripts`, into `~/.local/share/pi-coding-agent`.
    It links `~/.local/bin/pi` and never replaces a `pi` that is not its own.
 
+4. When `~/.pi/agent/models.json` is missing, it says how to create it.
+
+pi gets its models only from `models.json`; there is no login. The file
+names internal hosts, so the private companion generates it. On a new
+machine, after `make bootstrap`:
+
+```bash
+make -C .. get-private                  # once per machine; needs forgejo access
+make -C ../private/ollama pi-install    # models.json and the model settings keys
+make install                            # this module's settings keys, AGENTS.md, extensions
+```
+
 Update pi by bumping the lockfile, and pi-censor by bumping the submodule.
 Never use `pi update` or `npm i -g`: they let the transitive packages float.
 

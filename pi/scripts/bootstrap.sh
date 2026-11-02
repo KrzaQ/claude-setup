@@ -71,3 +71,15 @@ fi
 mkdir -p "$(dirname "$BIN")"
 ln -sfn "$target" "$BIN"
 echo "pi: $BIN"
+
+# pi gets its models only from models.json; there is no login. That file names internal hosts,
+# so the private companion generates it, and pi is unusable until it has run.
+AGENT_DIR="${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}"
+if [[ ! -f "$AGENT_DIR/models.json" ]]; then
+    echo
+    echo "pi has no models yet: $AGENT_DIR/models.json is missing. Generate it with:"
+    if [[ ! -f "$REPO_DIR/private/ollama/Makefile" ]]; then
+        echo "  make -C \"$REPO_DIR\" get-private"
+    fi
+    echo "  make -C \"$REPO_DIR/private/ollama\" pi-install"
+fi
