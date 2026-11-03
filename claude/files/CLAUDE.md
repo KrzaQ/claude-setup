@@ -23,6 +23,10 @@ aerospace vocabulary and bans much of what this trade needs to say.
 
 - Do not commit DESIGN.md, PLAN.md or similar planning notes. Keep them
   untracked. A committed CLAUDE.md is sometimes fine.
+- My repos have two remotes: `gh` for GitHub
+  (`git@github.com:KrzaQ/<repo>.git`) and `kq` for my forgejo
+  (`ssh://git@forgejo.krzaq.cc/krzaq/<repo>.git`). Do not name a remote
+  `origin`.
 
 # Machine-local rules
 
