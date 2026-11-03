@@ -50,6 +50,19 @@ if [[ ! -f "$CENSOR/Makefile" ]]; then
 fi
 (cd "$CENSOR" && make deploy)
 
+# pi-web adds web_search and web_fetch, which pi lacks. PI_WEB_REPO deploys a working tree
+# instead of the pinned submodule, as PI_CENSOR_REPO does for pi-censor.
+WEB="${PI_WEB_REPO:-$MODULE_DIR/vendor/pi-web}"
+if [[ -z "${PI_WEB_REPO:-}" ]]; then
+    (cd "$REPO_DIR" && git submodule update --init pi/vendor/pi-web)
+fi
+if [[ ! -f "$WEB/Makefile" ]]; then
+    echo "No pi-web checkout at $WEB."
+    echo "Run \`git submodule update --init pi/vendor/pi-web\`, or set PI_WEB_REPO=/path/to/pi-web."
+    exit 1
+fi
+(cd "$WEB" && make deploy)
+
 # The stamp is a copy of the lockfile, written only after a successful install.
 stamp="$DEST/.installed-lock"
 if cmp -s "$SRC/package-lock.json" "$stamp" && [[ -x "$DEST/node_modules/.bin/pi" ]]; then

@@ -13,3 +13,6 @@
 [submodule "goniec/vendor/goniec"]
 	path = goniec/vendor/goniec
 	url = https://github.com/KrzaQ/goniec.git
+[submodule "pi/vendor/pi-web"]
+	path = pi/vendor/pi-web
+	url = https://github.com/KrzaQ/pi-web.git

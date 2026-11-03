@@ -29,7 +29,7 @@ This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and
 - `pi/config/managed-settings.json` — repo-managed subset of pi settings (`settings.json`)
 - `pi/manifest.json` — pi files and managed settings keys
 - `pi/scripts/sync.py` — pi save/install/diff logic (Python, run via `uv run --script`)
-- `pi/scripts/bootstrap.sh` — installs pi from `pi/vendor/pi` (lockfile) after deploying pi-censor from the `pi/vendor/pi-censor` submodule
+- `pi/scripts/bootstrap.sh` — installs pi from `pi/vendor/pi` (lockfile) after deploying pi-censor and pi-web from the `pi/vendor/pi-censor` and `pi/vendor/pi-web` submodules
 - `pi/Makefile` — pi `bootstrap` / `save` / `install` / `diff` targets
 - `goniec/scripts/bootstrap.sh` — builds goniec from the `goniec/vendor/goniec` submodule with `cargo install --locked`
 - `goniec/scripts/install-daemon.sh` — installs the daemon's systemd user unit (`goniec/files/goniec.service`, copied) and runs `goniec install-hooks`
@@ -90,5 +90,5 @@ This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and
 
 ### Submodule bumps
 
-- goniec (`goniec/vendor/goniec`) and pi-censor (`pi/vendor/pi-censor`) are updated by bumping their submodule. Their sessions send bump requests to the claude-setup session.
+- goniec (`goniec/vendor/goniec`), pi-censor (`pi/vendor/pi-censor`) and pi-web (`pi/vendor/pi-web`) are updated by bumping their submodule. Their sessions send bump requests to the claude-setup session.
 - Review every bump before it lands: read the new commits, with attention to the permission gate, the approval flow and pi's gate. Commit the bump only after the user agrees.

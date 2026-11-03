@@ -16,6 +16,14 @@ that directory instead, as pi does.
    pi-censor's `make deploy`. pi has no permission prompts of its own, and
    pi-censor adds them. A failure here stops before pi is installed.
    `PI_CENSOR_REPO=/path/to/pi-censor` deploys a working tree instead.
+   It then deploys pi-web from `vendor/pi-web`, which adds `web_search`
+   (SearXNG or Exa) and `web_fetch` (plain HTTP, with arcesse as the
+   fallback). `PI_WEB_REPO=/path/to/pi-web` deploys a working tree. On my
+   machines, `~/.config/pi-web/config.json` sets
+   `"searxngEnvFile": "~/.config/secrets/searxng.env"`, the file with the
+   SearXNG URL and token. Both files are copied to each machine by hand.
+   Without them, search uses Exa. pi-web uses arcesse as its browser
+   fallback whenever arcesse is on `PATH`.
 3. It installs the dependency tree that `vendor/pi/package-lock.json` pins,
    with `npm ci --ignore-scripts`, into `~/.local/share/pi-coding-agent`.
    It links `~/.local/bin/pi` and never replaces a `pi` that is not its own.
