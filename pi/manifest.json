@@ -1,6 +1,7 @@
 {
   "files": [
     "AGENTS.md",
+    "extensions/rules.ts",
     "extensions/statusline.ts"
   ],
   "managed_settings_keys": [
