@@ -1,6 +1,5 @@
 {
   "defaultProjectTrust": "ask",
-  "enableInstallTelemetry": false,
   "extensions": [
     "-builtin:llama.cpp"
   ]

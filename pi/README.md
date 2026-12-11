@@ -59,7 +59,6 @@ Current tracked files:
 Current managed settings keys:
 
 - `defaultProjectTrust`
-- `enableInstallTelemetry`
 - `extensions`
 
 Managed keys are top-level keys, and install replaces their whole value.
