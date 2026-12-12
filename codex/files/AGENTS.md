@@ -33,3 +33,10 @@ aerospace vocabulary and bans much of what this trade needs to say.
   in the project as a script or a Makefile target, and use that from then
   on. Follow the `$makefile` skill. Targets that name a host or path of one
   machine go in `Makefile.local`.
+
+# Python
+
+- Run Python through uv. A standalone script gets a PEP 723
+  `# /// script` header and runs with `uv run`. A project uses `uv init`
+  and `uv add`.
+- Do not use `python -m venv` or `pip install`.
