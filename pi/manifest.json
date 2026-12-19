@@ -1,8 +1,12 @@
 {
   "files": [
     "AGENTS.md",
+    "agents/scout.md",
+    "agents/worker.md",
     "extensions/rules.ts",
-    "extensions/statusline.ts"
+    "extensions/statusline.ts",
+    "extensions/subagent/agents.ts",
+    "extensions/subagent/index.ts"
   ],
   "managed_settings_keys": [
     "defaultProjectTrust",

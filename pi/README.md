@@ -51,6 +51,15 @@ Never use `pi update` or `npm i -g`: they let the transitive packages float.
 Current tracked files:
 
 - `AGENTS.md`
+- `agents/scout.md`, `agents/worker.md`: the agents of the subagent tool.
+  They name no model, so a subagent runs on the model of the session that
+  calls it.
+- `extensions/rules.ts`: loads `~/.pi/agent/rules/*.md` into the system
+  prompt.
+- `extensions/subagent/`: pi's example subagent extension, copied unchanged
+  from the pinned pi version. It runs each subagent as a separate `pi -p`
+  process. That process has no UI, so pi-censor there cannot ask the user:
+  a call that needs the user's answer is blocked.
 - `extensions/statusline.ts`: a footer in the layout of the Claude Code
   status line (`claude/files/statusline-command.sh`). Above it, a
   full-width warning shows while pi-censor is not loaded. The warning
