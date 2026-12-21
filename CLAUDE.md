@@ -77,7 +77,7 @@ This repo syncs Claude Code, OpenCode, Codex and pi assets between machines, and
 - `uv` is required for pi sync commands.
 - When adding or removing a pi file or managed settings key, update `pi/manifest.json` first, then run `cd pi && make save`.
 - Keep `files` and `managed_settings_keys` in `pi/manifest.json` alphabetically sorted.
-- Managed pi settings keys are top-level keys of `settings.json`. They are currently: `defaultProjectTrust`, `extensions`.
+- Managed pi settings keys are top-level keys of `settings.json`. They are currently: `defaultProjectTrust`, `defaultThinkingLevel`, `extensions`.
 - The model keys of `settings.json` (`defaultProvider`, `defaultModel`, `enabledModels`, `compaction.modelOverrides`) and `models.json` belong to the private companion. Never add them here.
 - Do not edit files under `pi/files/` or `pi/config/` by hand; always edit in `~/.pi/agent` and run `cd pi && make save`.
 - pi is installed only by `cd pi && make bootstrap`, which deploys pi-censor first. Update pi by bumping `pi/vendor/pi/package-lock.json`, and pi-censor by bumping the `pi/vendor/pi-censor` submodule. Never run `pi update` or `npm i -g`.

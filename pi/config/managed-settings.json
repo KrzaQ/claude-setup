@@ -1,5 +1,6 @@
 {
   "defaultProjectTrust": "ask",
+  "defaultThinkingLevel": "max",
   "extensions": [
     "-builtin:llama.cpp"
   ]
