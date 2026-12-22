@@ -58,8 +58,9 @@ Current tracked files:
   prompt.
 - `extensions/subagent/`: pi's example subagent extension, copied unchanged
   from the pinned pi version. It runs each subagent as a separate `pi -p`
-  process. That process has no UI, so pi-censor there cannot ask the user:
-  a call that needs the user's answer is blocked.
+  process. That process has no UI, so pi-censor there asks through the
+  session that started it. When that session has no UI either, a call that
+  needs the user's answer is blocked.
 - `extensions/statusline.ts`: a footer in the layout of the Claude Code
   status line (`claude/files/statusline-command.sh`). Above it, a
   full-width warning shows while pi-censor is not loaded. The warning
