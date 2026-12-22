@@ -21,10 +21,21 @@ Use `arcesse cookies` to solve the challenge once, then reuse the cookies across
 Use a domain-derived filename to avoid collisions:
 
 ```bash
-arcesse cookies "https://example.com" > /tmp/arcesse-example.com.txt
-curl -b /tmp/arcesse-example.com.txt "https://example.com/api/page/1"
-curl -b /tmp/arcesse-example.com.txt "https://example.com/api/page/2"
+jar=/tmp/arcesse-example.com.txt
+arcesse cookies "https://example.com" > "$jar"
+ua=$(sed -n 's/^# User-Agent: //p' "$jar")
+curl -b "$jar" -A "$ua" "https://example.com/api/page/1"
+curl -b "$jar" -A "$ua" "https://example.com/api/page/2"
 ```
+
+Always pass the User-Agent from the jar. Cloudflare rejects the cookies with any
+other User-Agent, and it can change with every `arcesse cookies` run. With
+`-f json`, read it from the `arcesse: User-Agent:` line on stderr.
+
+A missing `cf_clearance` cookie is not an error by itself. Some sites have no
+challenge, and some accept the other cookies. Try curl with the jar and the
+User-Agent first. If curl still gets a 403, use `arcesse read` or `arcesse fetch`
+for each page.
 
 Cookies typically expire after ~30 minutes. If requests start failing again, re-run `arcesse cookies`.
 Clean up with `rm` when done, or use a project-local path if you prefer keeping cookies elsewhere.
