@@ -6,7 +6,9 @@
     "extensions/rules.ts",
     "extensions/statusline.ts",
     "extensions/subagent/agents.ts",
-    "extensions/subagent/index.ts"
+    "extensions/subagent/index.ts",
+    "skills/commit/SKILL.md",
+    "skills/makefile/SKILL.md"
   ],
   "managed_settings_keys": [
     "defaultProjectTrust",

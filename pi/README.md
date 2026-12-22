@@ -64,6 +64,10 @@ Current tracked files:
   status line (`claude/files/statusline-command.sh`). Above it, a
   full-width warning shows while pi-censor is not loaded. The warning
   depends on pi-censor's `setStatus` key, `pi-censor`.
+- `skills/commit/`, `skills/makefile/`: hand ports of the Claude skills.
+  pi has no `when_to_use` field, so the port moves that text into
+  `description`. It also drops the Claude-only fields and `$ARGUMENTS`: pi
+  adds the text after `/skill:<name>` by itself.
 
 Current managed settings keys:
 

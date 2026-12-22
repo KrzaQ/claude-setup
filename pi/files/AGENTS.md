@@ -32,8 +32,8 @@ aerospace vocabulary and bans much of what this trade needs to say.
   `origin`.
 - When you run the same command or code snippet more than twice, save it
   in the project as a script or a Makefile target, and use that from then
-  on. Targets that name a host or path of one machine go in
-  `Makefile.local`.
+  on. Follow the `makefile` skill. Targets that name a host or path of one
+  machine go in `Makefile.local`.
 
 # Python
 
