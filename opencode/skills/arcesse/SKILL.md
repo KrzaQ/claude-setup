@@ -27,8 +27,13 @@ If cookie handoff is needed:
 
 ```bash
 arcesse cookies "https://example.com" > /tmp/cookies.txt
-curl -b /tmp/cookies.txt "https://example.com/api/data"
+ua=$(sed -n 's/^# User-Agent: //p' /tmp/cookies.txt)
+curl -b /tmp/cookies.txt -A "$ua" "https://example.com/api/data"
 ```
+
+Always pass the User-Agent from the cookie file. Cloudflare rejects the cookies
+with any other User-Agent. A missing `cf_clearance` cookie is not an error by
+itself, so try curl first.
 
 ## Failure handling
 
