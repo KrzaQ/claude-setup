@@ -35,6 +35,12 @@ aerospace vocabulary and bans much of what this trade needs to say.
   on. Follow the `$makefile` skill. Targets that name a host or path of one
   machine go in `Makefile.local`.
 
+# Skills and plugins
+
+- Never install a skill, plugin or extension from a marketplace or an
+  unknown repo without asking me first. Name the source when you ask.
+  Install counts, rankings and "safe" badges do not prove that it is safe.
+
 # Python
 
 - Run Python through uv. A standalone script gets a PEP 723
