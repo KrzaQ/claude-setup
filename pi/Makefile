@@ -1,4 +1,4 @@
-.PHONY: help bootstrap save install diff
+.PHONY: help bootstrap save install diff test
 .DEFAULT_GOAL := help
 
 help: ## Show this help
@@ -17,3 +17,6 @@ install: ## Copy tracked pi assets from the repo into ~/.pi/agent
 
 diff: ## Show where the repo and ~/.pi/agent disagree
 	@uv run --script scripts/sync.py diff
+
+test: ## Test the installed tasks extension with a fake model
+	@node --test tests/tasks.test.mjs

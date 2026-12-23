@@ -65,6 +65,12 @@ Current tracked files:
   status line (`claude/files/statusline-command.sh`). Above it, a
   full-width warning shows while pi-censor is not loaded. The warning
   depends on pi-censor's `setStatus` key, `pi-censor`.
+- `extensions/tasks.ts`: background tasks. `bash` gets `run_in_background`,
+  and a command that runs longer than 2 minutes moves to the background by
+  itself. The agent gets a message when a task ends. `/tasks` shows and stops
+  tasks. A subagent and `pi -p` wait up to 10 minutes for their tasks before
+  they finish, except for tasks started with `stop_on_finish`. No task
+  outlives pi. `make test` tests the installed copy.
 - `skills/commit/`, `skills/makefile/`: hand ports of the Claude skills.
   pi has no `when_to_use` field, so the port moves that text into
   `description`. It also drops the Claude-only fields and `$ARGUMENTS`: pi
