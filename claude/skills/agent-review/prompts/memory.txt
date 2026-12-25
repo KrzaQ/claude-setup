@@ -1,0 +1,7 @@
+Memory and resource management. Check that every resource is released on
+every exit path: files, sockets, processes, locks, timers, listeners,
+temporary files, database connections. Look for collections and caches
+that only grow. In languages with manual memory management, check leaks,
+double frees, use after free, references into containers that can grow,
+objects that a callback can delete, and the lifetime of temporaries. For
+frameworks with parent ownership, check who owns each object.

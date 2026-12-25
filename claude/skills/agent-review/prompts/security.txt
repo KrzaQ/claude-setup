@@ -1,0 +1,8 @@
+Security. Find every place where the change reads data that an attacker
+or a corrupted file can control: input files, databases, configuration,
+environment variables, network data, user input. Follow that data to
+where it is used. Check for injection into shell commands, SQL, HTML,
+file paths, format strings and evaluated code. In languages without
+memory safety, check bounds, lengths and integer overflow. Check
+authentication, permissions, file modes, and secrets that reach a log, an
+error message or a command line. Say what a malicious value would do.

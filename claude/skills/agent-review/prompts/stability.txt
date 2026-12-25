@@ -1,0 +1,8 @@
+Stability and concurrency. Check which thread, task or process runs each
+part of the change, and what they share. Look for races, missing or
+wrongly ordered locks, deadlocks, promises that nobody awaits, and
+callbacks that run after their owner is gone. Check reentrancy: a
+callback that changes what its caller is iterating. Check cancellation,
+timeouts, retries, child processes, and a shutdown in the middle of the
+work. Look for asserts, panics and uncaught errors that the change can
+now reach.

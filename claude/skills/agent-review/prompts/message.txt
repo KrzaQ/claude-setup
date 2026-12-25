@@ -1,0 +1,8 @@
+Commit messages, documentation and comments. Check the commit format that
+the repository documents, or the format of its recent commits. Check the
+body: it says why, it matches the final code, and it does not describe an
+earlier version of the change. Check that every comment in the diff is
+still true for the code, and that documentation which describes the
+changed behavior is updated. Check the writing: one idea per sentence,
+short sentences, active voice, the same word for the same thing, no
+idiom, nothing that only makes sense today.

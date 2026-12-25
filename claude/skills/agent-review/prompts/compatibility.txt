@@ -1,0 +1,7 @@
+Compatibility. Check every public interface that the change touches:
+library APIs and ABIs, command line options, HTTP endpoints, exported
+types, configuration keys. Find the callers that it breaks. Check every
+saved format that the change reads or writes: databases, migrations,
+files, caches. Data from an older or a newer version must still load, and
+must not be misread. Check the platforms, compilers and runtime versions
+that the project supports, and new dependencies.

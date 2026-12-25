@@ -1,0 +1,6 @@
+Conventions of this codebase. Check the rules in the documents that you
+read. Look hard for an existing helper, field, function or pattern that
+already does what the change adds, especially code added to the same
+files after the change was first written. Compare the change with the
+code around it: naming, idioms, error handling, comment density. Look for
+code that the change makes dead, and for abstractions with one user.

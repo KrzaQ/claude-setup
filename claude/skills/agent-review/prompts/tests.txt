@@ -1,0 +1,6 @@
+Tests. Would each new or changed test fail without the code change? Say
+which assertion would fail. Which new code paths have no test? Look for
+tests that pass for the wrong reason, that depend on timing, order or the
+machine, or that check a mock instead of the code. Compare the tests with
+the ones next to them: helpers, naming, structure. Check that a changed
+snapshot or baseline contains only differences that the change explains.

@@ -1,0 +1,15 @@
+Read the code around the diff as needed. Read the CLAUDE.md, AGENTS.md and
+CONTRIBUTING files in the repository root and in the directories of the
+changed files. They hold the rules of this codebase.
+
+Answer only about the dimension below. Other reviewers cover the other
+dimensions, so do not report findings outside it.
+
+Do not change any file. Report each finding with:
+- file:line
+- severity: blocker, major, minor or nit
+- a concrete scenario: the input or state, and the wrong result
+- a suggested fix
+Rank the findings by severity. Report only what you checked in the code.
+Mark a finding as "unverified" when you could not confirm it. If you find
+nothing, say so plainly, and list what you checked.

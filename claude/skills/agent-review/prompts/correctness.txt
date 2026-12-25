@@ -1,0 +1,5 @@
+Correctness. Does the change do what its commit message says? Does it fix
+the root cause, or only a symptom? Find other code paths with the same
+bug. Check the edge cases: empty, missing, deleted or renamed objects,
+first and last elements, old data. Check the error paths and the state
+the code leaves behind when an operation fails half way.

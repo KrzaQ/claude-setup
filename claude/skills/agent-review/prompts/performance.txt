@@ -1,0 +1,7 @@
+Performance. Find work that the change adds on hot paths: per item, per
+line, per request, per keystroke, per frame, per event. Check algorithmic
+complexity, repeated lookups or queries that could be done once, queries
+in loops, allocations in loops, and large data that is read into memory
+at once. Check for work that blocks a user interface or an event loop.
+Estimate the cost at a realistic large size, and say which size you
+assumed.
